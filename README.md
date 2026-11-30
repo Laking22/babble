@@ -12,12 +12,19 @@
 ## Features
 
 -Allows generation of music and sound effects to enhance audiobook immersion
+
 -Speaker Auto detection for generating multi cast audiobooks(beta)
+
 -Voice cloning 
+
 -Voice Design 
+
 -Streamlined cloud fine-tuning for one to one voice cloning
+
 -Auto SFX tagging via AI API(local version available)
+
 -Cloud and local Audiobook generation
+
 -In-app updater
 
 
