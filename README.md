@@ -9,9 +9,19 @@
 
 <p align="center">Audiobooks with a cast of voices, and voice training, on Apple Silicon Macs. Free and open source.</p>
 
-## SFX
+## Features
 
-Allows generation of music and sound effects to enhance audiobook immersion
+-Allows generation of music and sound effects to enhance audiobook immersion
+-Speaker Auto detection for generating multi cast audiobooks(beta)
+-Voice cloning 
+-Voice Design 
+-Streamlined cloud fine-tuning for one to one voice cloning
+-Auto SFX tagging via AI API(local version available)
+-Cloud and local Audiobook generation
+-In-app updater
+
+
+
 
 ## Download
 
