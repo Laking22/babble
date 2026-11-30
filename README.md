@@ -9,6 +9,10 @@
 
 <p align="center">Audiobooks with a cast of voices, and voice training, on Apple Silicon Macs. Free and open source.</p>
 
+## SFX
+
+Allows generation of music and sound effects to enhance audiobook immersion
+
 ## Download
 
 **[Babble Beta 2](https://github.com/Laking22/babble/releases/tag/v0.2.0)**: pick the file for your computer.
@@ -21,7 +25,7 @@
 The first start downloads Python, Babble's packages and FFmpeg (a few minutes). After that, Babble tells you when
 there's a new version (Settings → General → Updates), and can update itself.
 
-## Listen
+## Take a Listen
 
 **The original:** Mil Nicholson reading *Great Expectations*, chapter 1
 (5 min, LibriVox, public domain). This is the original voice the fine-tuned voice was trained on.
