@@ -35,12 +35,12 @@
 **[Babble Beta 2](https://github.com/Laking22/babble/releases/tag/v0.2.0)**: pick the file for your computer.
 
 - **Mac** (Apple Silicon, macOS 14 or later): `Babble_…_mac_aarch64.zip`. Unzip it and move Babble to Applications.
-  The first time, macOS says it can't check the app: open **System Settings → Privacy & Security** and click
+  open **System Settings → Privacy & Security** and click
   **Open Anyway**.
 - **Windows** (`…_x64-setup.exe`) and **Linux** (`.AppImage` or `.deb`): in testing.
 
-The first start downloads Python, Babble's packages and FFmpeg (a few minutes). After that, Babble tells you when
-there's a new version (Settings → General → Updates), and can update itself.
+
+
 
 ## Take a Listen
 
