@@ -11,7 +11,7 @@
 
 ## Download
 
-**[Babble Beta 1](https://github.com/Laking22/babble/releases/latest)**: pick the file for your computer.
+**[Babble Beta 1](https://github.com/Laking22/babble/releases/tag/v0.2.0)**: pick the file for your computer.
 
 - **Mac** (Apple Silicon, macOS 14 or later): `Babble_…_mac_aarch64.zip`. Unzip it and move Babble to Applications.
   The first time, macOS says it can't check the app: open **System Settings → Privacy & Security** and click
