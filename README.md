@@ -117,60 +117,8 @@ https://github.com/user-attachments/assets/ad6eab63-91d5-4740-8408-dce5013198c0
 
 </details>
 
-## Run (development)
 
-```bash
-uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r requirements.txt
-NARRATOR_HOME=./data .venv/bin/python run.py          # http://127.0.0.1:7895
-cd desktop && npm install && npx tauri dev              # the desktop app
-```
 
-Data (voices, models, outputs, training) lives in `~/Library/Application Support/Babble` on a Mac (Babble moves it
-there from `Narrator Studio`, its old name, the first time it starts), or wherever `NARRATOR_HOME` points. Needs `ffmpeg` on the PATH.
-
-## Layout
-
-```
-narrator/
-  tts/            one class per TTS engine (Engine interface in base.py), registry in __init__.py
-    qwen.py         Qwen3-TTS: built-in speakers, saved voices, fine-tuned models, design, exact cloning
-    orpheus.py      Orpheus 3B: stock voices + fine-tuned models, Mac or API server
-    kokoro.py       Kokoro 82M: fast built-in voices for low-memory Macs
-  engine.py       render(): groups a cast's lines by engine and model, joins them in story order, mixes sound
-  sfx.py          sound library, {sfx:}/{amb:} tags, suggestions, mixer (ambience ducked under speech)
-  library.py      installed models, voice packs (.narrator-pack: export/install/catalog), engine downloads
-  jobs.py         background jobs with logs on disk
-  runtime.py      the single MLX thread + one model slot shared by every engine
-  voices.py       voice names, labels and lookups across engines (voices_lib.py: saved voices)
-  dataset/        audiobook + book -> clean clips + datasets (pipeline.py)
-  training/       recipes (one per model) + back ends (where training runs)
-    recipes/orpheus.py        SNAC encode -> LoRA (GPU or MLX) -> 4-bit MLX install     [ready]
-    recipes/qwen.py           MLX encode -> LoRA on a T4 -> 6-bit MLX install           [ready, first full run pending]
-    backends/kaggle.py        the user's own Kaggle account                             [ready]
-    backends/ssh.py           any NVIDIA machine over SSH (own PC, RunPod/Vast pods)    [ready]
-    backends/modal_cloud.py   Modal                                                     [beta, untested]
-    backends/local_mac.py     this Mac with MLX (Orpheus)                                [beta]
-desktop/          the Mac app (Tauri + React) around the engine
-babble_mcp.py     MCP server so AI agents can use Babble (Settings → General)
-tests/engine_check.py   render one engine (or a mixed cast) and check speed, Whisper accuracy, pauses
-```
-
-## Sound tags
-
-`{sfx: door creak}`, `{sfx: thunder, loud}`, `{amb: rain}`, `{amb: tavern, quiet}`, `{amb: off}`, anywhere in the
-text. Curly braces so they never clash with cast tags (`[Mara: whispering]`).
-
-## Adding a TTS engine
-
-Write a class in `narrator/tts/` that subclasses `Engine`: its voice prefix, `voices()`, `model_key()`,
-and `speak()` (yield `(index, audio)` at 24 kHz). Load models through `runtime.slot` so only one is in
-memory. Add it to `ENGINE_CLASSES`, then run `tests/engine_check.py <prefix>:<voice>`.
-
-## Adding a training recipe or back end
-
-Recipe (`training/base.py`): `prepare()` turns Train-tab datasets into a `Package` (data folder + script +
-pip packages), `install()` turns results into an installed model. Back end: `check`, `estimate`, `submit`,
-`status`, `fetch`. Command line: `python -m narrator.training --help`.
 
 
 ## License
